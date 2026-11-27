@@ -69,12 +69,13 @@
             <li><a href="#css-functions">CSS Functions</a></li>
             <li><a href="#css-pseudo-elements">CSS Pseudo-Elements</a></li>
             <li><a href="demo.html"><b>Demo: base.css</b></a></li>
+            <li><a href="grid.html"><b>CSS Grid</b></a></li>
         </ul>
     </aside>
 
  <main>
     <section class="exercise">
-        <p>Warm Up Exercise - 5min:
+        <p><b>Warm Up Exercise</b> - 10 min: <br>
            Style this plain button using CSS rules you have learnt: <a href="https://codepen.io/editor/cqx931/pen/01a21d9a-e3ac-7a71-b3c2-ad8872d6a6a1?tab=%2Fstyle.css&orientation=left&panel=files&show=split" target="_blank">CodePen</a>
         </p>
     </section>
@@ -82,7 +83,7 @@
     <section id="pseudo-selectors">
 
             <h2>1. More Pseudo Selectors</h2>
-            <p>In Week 2 we have seen how to use CSS pseudo selectors to target specific elements(first child, nth child...) on the page. Pseudo-classes also allow you to style elements based on their state or user interactions. This is very powerful for creating basic interactive effects without needing JavaScript. 
+            <p>We have seen how to use CSS pseudo selectors to target specific elements(first child, nth child...) on the page. Pseudo-classes also allow you to style elements based on their state or user interactions. This is very powerful for creating basic interactive effects without needing JavaScript. 
                 CSS can respond to user actions with pseudo-classes and control how elements can be displayed differently, shown or hidden.</p>
 
             <h3>:hover</h3>
@@ -339,10 +340,13 @@ a:visited { color: purple; } /* visited link */</code></pre>
     </section>
 
     <section class="exercise">
-        <p>Exercise: Now with what we have learnt, let's add interactions to your button together!</p>
+        <p><b>Exercise: </b>Now with what we have learnt, let's add interactions to your button!
+          <br> Apply: Cursor style, CSS Transitions & CSS Transforms to both hover and active states.
+           <br> - Optional: try to add some CSS animations
+        </p>
     </section>
-    <!-- todo, create a simple button from scratch tgt, using all five things we learnt
-    -->
+
+    <!-- 20min -->
 
 <!-- related to responsive design  -->
     <section id="media-queries">
@@ -385,13 +389,17 @@ a:visited { color: purple; } /* visited link */</code></pre>
             page is printed.
             This allows you to create a print-friendly version of your website that hides unnecessary elements and
             optimizes the layout for paper.</p>
+
+        <h3>Dark Mode: prefers-color-scheme</h3>
+        <p>Media queries are not only about screen size — they can also detect user preferences. One of the most common is <code>prefers-color-scheme</code>, which tells you whether the user's operating system is set to a light or dark theme. You can use it to switch your website to a dark mode automatically, without any JavaScript.
+        Check out <a href="demo.html">the demo base.css page</a> to see how dark mode is implemented.</p>
     </section>
 
     <section id="css-variables">
     <!-- https://bitsofco.de/when-do-the-hover-focus-and-active-pseudo-classes-apply/ -->
              
         <h3>6. CSS Variables</h3>
-        <p>We can also declare variables in css, which allows you to store values that can be reused throughout your CSS to achieve consistency. This makes it easier to maintain and update your styles, as you can change the value in one place and have it reflected everywhere the variable is used.
+        <p>We can also declare variables in CSS, which allows you to store values that can be reused throughout your CSS to achieve consistency. This makes it easier to maintain and update your styles, as you can change the value in one place and have it reflected everywhere the variable is used.
         </p>
 
         <p>
@@ -456,7 +464,47 @@ a:visited { color: purple; } /* visited link */</code></pre>
 </style>
         <div class="rendered">
             <div class="box" style="width: calc(20% - 40px); background: var(--mondrian-yellow); height:50px; margin:1rem auto;"></div>
-            <p style="margin-top:0.5rem; color:#7f8c8d; font-size:0.9rem;">The box uses CSS functions to calculate its width, set its background color using HSL, and apply a rotation transform.</p>
+        </div>
+
+        <h3>calc()</h3>
+        <p>The <code>calc()</code> function performs calculations directly in CSS. What makes it special is that it can mix different units in one expression: a percentage (relative to the parent element) combined with fixed values like pixels.</p>
+        <p>One important syntax rule: the <code>+</code> and <code>-</code> operators <b>must</b> be surrounded by spaces. <code>calc(100% - 40px)</code> is valid, but <code>calc(100%-40px)</code> is not — the browser silently ignores the entire declaration. (For <code>*</code> and <code>/</code> the spaces are optional.)</p>
+<pre><code class="language-css">/* valid: spaces around + and - are required */
+width: calc(100% - 40px);
+
+/* invalid: missing spaces -> the rule is ignored */
+width: calc(100%-40px);
+
+/* works together with CSS variables */
+width: calc(var(--button-width) * 2);</code></pre>
+        <p>Typical use cases for <code>calc()</code>:</p>
+        <ul>
+            <li><b>Reserving space:</b> a fixed sidebar of 200px plus a content area that fills the rest: <code>width: calc(100% - 200px)</code></li>
+            <li><b>Centering with fixed gaps:</b> <code>width: calc(100% - 80px); margin: 0 auto;</code></li>
+            <li><b>Combining with variables:</b> reuse a variable and adjust it, e.g. <code>width: calc(var(--box-width) + 20px)</code></li>
+        </ul>
+        <p>Below, the gray container stretches with the window, but the blue box inside is always exactly 80px narrower than its container. With a plain percentage you can only say "x% of the container" — with <code>calc()</code> you can subtract a fixed amount from that.</p>
+        <style>
+            .calc-container {
+                width: 100%;
+                max-width: 500px;
+                background: #ecf0f1;
+                border: 1px dashed #bdc3c7;
+                padding: 20px 0;
+                margin: 0 auto;
+            }
+            .calc-demo {
+                width: calc(100% - 80px);
+                height: 50px;
+                background: var(--mondrian-blue);
+                margin: 0 auto;
+            }
+        </style>
+        <div class="rendered">
+            <div class="calc-container">
+                <div class="calc-demo"></div>
+            </div>
+            <p style="margin-top:0.5rem; color:#7f8c8d; font-size:0.9rem;">Resize the browser window: the blue box always keeps a 40px gap to the dashed border on each side, because its width is <code>calc(100% - 80px)</code>.</p>
         </div>
 
         <h3>clamp()</h3>
@@ -525,6 +573,66 @@ h2 {
         <div class="rendered">
             <button id="emoji_button">Hover me</button>
             <p style="margin-top:0.5rem; color:#7f8c8d; font-size:0.9rem;">The button uses pseudo-elements to add decorative emojis before and after the button text, enhancing its visual appeal without additional HTML.</p>
+        </div>
+
+        <h3>Decorative quote marks</h3>
+        <p>A very common use of <code>::before</code> and <code>::after</code> is to add decorative quotation marks around a <code>&lt;blockquote&gt;</code>, without writing them in the HTML. Here we place a big opening quote mark at the top left and a closing one at the bottom right of the quote. Because the quote marks are positioned absolutely, the <code>blockquote</code> itself needs <code>position: relative</code> as a reference point.</p>
+<pre><code class="language-css">blockquote {
+    position: relative; /* reference point for the quote marks */
+    padding: 1.5rem 3rem;
+    border-left: 4px solid var(--mondrian-blue);
+    font-style: italic;
+}
+blockquote::before,
+blockquote::after {
+    font-size: 4rem;
+    font-family: Georgia, serif;
+    color: var(--mondrian-red);
+}
+blockquote::before {
+    content: "“"; /* opening double quote mark */
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+}
+blockquote::after {
+    content: "”"; /* closing double quote mark */
+    position: absolute;
+    bottom: -0.5rem;
+    right: 1rem;
+}</code></pre>
+<style>
+.quote-demo {
+    position: relative;
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 1.5rem 3rem;
+    background: #fefefe;
+    border-left: 4px solid var(--mondrian-blue);
+    font-style: italic;
+}
+.quote-demo::before,
+.quote-demo::after {
+    font-size: 4rem;
+    font-family: Georgia, serif;
+    color: var(--mondrian-red);
+}
+.quote-demo::before {
+    content: "“";
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+}
+.quote-demo::after {
+    content: "”";
+    position: absolute;
+    bottom: -0.5rem;
+    right: 1rem;
+}
+</style>
+        <div class="rendered">
+            <blockquote class="quote-demo">The best way to predict the future is to invent it.</blockquote>
+            <p style="margin-top:0.5rem; color:#7f8c8d; font-size:0.9rem;">The quotation marks are not part of the HTML — they are added purely with <code>::before</code> and <code>::after</code>. Inspect the page source to confirm!</p>
         </div>
     </section>
 

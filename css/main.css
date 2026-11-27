@@ -55,6 +55,7 @@ p a {
     color: orange !important;
 }
 
+
 pre {
     background: #eef3fc;
     padding: 0.9rem;
@@ -103,7 +104,7 @@ footer {
     margin:1em 0em;
 }
 .exercise {
-    background-color: steelblue;
+    background-color: rgb(220, 53, 34);
     padding:1em;
     color:#eee;
     margin: 1em 0em;
