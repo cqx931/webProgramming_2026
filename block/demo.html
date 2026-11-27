@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>base.css — Demo</title>
+
+    <link rel="stylesheet" href="base.css">
+
+    <!-- 6. Page specific styles:
+         only this page needs these, so they live here
+         instead of in the shared stylesheet -->
+    <style>
+        nav {
+            background: var(--secondary);
+            padding: var(--space-sm);
+        }
+
+        nav .container {
+            display: flex;
+            gap: var(--space-sm);
+        }
+
+        nav a {
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="container">
+            <a href="index.html">Back</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section id="landing">
+
+        <h1>base.css</h1>
+        <p>
+            This page is to showcase the <code>base.css</code> stylesheet.
+           
+        </p>
+         <a target="_blank" base.css"><button class="btn">Click to open the CSS file</button></a>
+
+        </section>
+
+        <!-- ============================================ -->
+        <section id="layout">
+            <p>
+               Resize the window to see the cards resize to different screen sizes.
+            </p>
+
+            <div class="row">
+                <div class="card">
+                    <h3>Card 1</h3>
+                    <p>Hover me — cards lift up slightly.</p>
+                </div>
+                <div class="card">
+                    <h3>Card 2</h3>
+                    <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. </p>
+                </div>
+                <div class="card">
+                    <h3>Card 3</h3>
+                    <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit.</p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ============================================ -->
+        <section id="typography">
+            <h1>This is h1.</h1>
+            <h2>This is h2.</h2>
+            <h3>This is h3.</h3>
+            <p>
+                This is a paragraph with a <a href="#">link</a>.
+                The headings use <code>clamp()</code>, so they scale
+                with the viewport but never go outside the min/max range.
+            </p>
+
+            <ul>
+                <li>unordered list item</li>
+                <li>another one</li>
+            </ul>
+
+            <ol>
+                <li>ordered list item</li>
+                <li>another one</li>
+            </ol>
+        </section>
+
+
+    </main>
+
+    <footer>
+        <p>base.css demo</p>
+    </footer>
+
+</body>
+</html>
