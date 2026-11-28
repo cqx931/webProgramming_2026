@@ -84,7 +84,7 @@ h1, h2, h3, h4, h5, h6 {
     --text-light: #6a7480;
 
     /* spacing scale */
-    --space-sm: 1rem;
+    --space-sm: 1rem; 
     --space-md: 1.5rem;
     --space-lg: 3rem;
 
@@ -123,6 +123,7 @@ h2,
 h3 {
     line-height: 1.2;
     margin-bottom: var(--space-sm);
+    /* Another font? */
 }
 
 p {
@@ -232,6 +233,8 @@ section {
         margin:0 auto;
     }
 }
+
+/* desktop */
 
 /* tablet */
 @media (min-width: 601px) and (max-width: 1024px) {
