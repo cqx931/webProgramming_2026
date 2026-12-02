@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Introduction to JavaScript</title>
+    <link href="../css/main.css" rel="stylesheet" />
+    <!-- Prism.js for syntax highlighting for code tags -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+    <script async src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <style>
+        .interact-btn {
+            width: 200px;
+            padding: 0.5rem 1rem;
+            margin: 0.5rem;
+            font-size: 1rem;
+            cursor: pointer;
+            border: 2px solid #555;
+            border-radius: 6px;
+            background: #fff;
+            transition: all 0.2s;
+        }
+        .interact-btn-inverse {
+            background: black;
+            color:white;
+        }
+        .interact-btn:hover { opacity:.8 }
+
+        /* An accent color that JavaScript can change (see "Change Style" below) */
+        :root {
+            --accent: #e67e22;
+        }
+        .demo-card {
+            border: 3px solid var(--accent);
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 0.5rem 0;
+        }
+        .demo-card h4 {
+            color: var(--accent);
+            margin: 0 0 0.5rem;
+        }
+
+        /* dark mode demo */
+        .mini-site {
+            background: #fff;
+            color: #222;
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            transition: all 0.3s;
+        }
+        .mini-site.dark {
+            background: #1e1e1e;
+            color: #eee;
+            border-color: #555;
+        }
+
+        /* custom cursor demo */
+        #cursor-dot {
+            position: fixed;
+            top: 0;
+            left: 10px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--accent);
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: width 0.15s, height 0.15s, background 0.3s;
+        }
+        #cursor-dot.pressed {
+            width: 30px;
+            height: 30px;
+        }
+
+        /* interaction pattern demos */
+        .chip {
+            display: inline-block;
+            margin: 0.2rem;
+            padding: 0.2rem 0.5rem;
+            background: #eef3fc;
+            border: 1px solid #d4e1f5;
+            border-radius: 4px;
+        }
+        #colorBox {
+            width: 200px;
+            height: 100px;
+            margin: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #ddd;
+        }
+        #styleBox {
+            width: 200px;
+            margin: 0.5rem;
+            padding: 1rem;
+            text-align: center;
+            background: #ddd;
+            transition: all 0.3s;
+        }
+        .hide { display: none; }
+        .to-top {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            padding: 0.5rem 1rem;
+            border: 2px solid #555;
+            border-radius: 6px;
+            background: #fff;
+            cursor: pointer;
+            z-index: 999;
+        }
+        .to-top:hover { background: #eee; }
+
+        /* readability inside the red exercise boxes */
+        .exercise code {
+            color: #fff;
+            background: rgba(0, 0, 0, 0.25);
+            padding: 0.1em 0.3em;
+            border-radius: 3px;
+        }
+        .exercise p a {
+            color: #fff !important;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Introduction to JavaScript</h1>
+    </header>
+
+    <div class="layout">
+
+        <aside class="sidebar" aria-label="Table of contents">
+            <ul>
+                <li><a href="../index.html">← Back to Home</a></li>
+            </ul>
+            <h3>Contents</h3>
+            <ul>
+                <li><a href="#basics">Basics</a></li>
+                <li><a href="#variables">Variables</a></li>
+                <li><a href="#data_types">Data Types</a></li>
+                <li><a href="#selectors">DOM &amp; Selectors</a></li>
+                <li><a href="#dom">DOM Manipulation</a></li>
+                <li><a href="#events">Events</a></li>
+                <li><a href="#patterns">Common Patterns</a></li>
+                <li><a href="#cursor">Example: Custom Cursor</a></li>
+                
+            </ul>
+        </aside>
+
+        <main>
+        <p>In this section, we'll cover the basics of JavaScript syntax and how to use it to create simple interactions. We won't teach you programming in JS in this class. But we will cover more advanced JavaScript topics that are useful for web development in future sessions.</p>
+
+<section id="basics">
+        <h3>Basics </h3>
+
+        <p> First let's try to open the browser console (right-click and select "Inspect" then go to the "Console" tab) and type in some JavaScript code:</p>
+        <pre><code class="language-javascript">console.log("Hello, world!");</code></pre>
+        <p>You should see "Hello, world!" printed in the console. This is the Python <code>print()</code> equivalent and how we can use JavaScript to output information for debugging or interaction purposes.</p>
+        <pre><code class="language-javascript">// This is how to comment on a single line
+/* This is how to comment on multiple lines
+You can write anything here and it won't be executed as code */</code></pre>
+
+<p>Similar to f-strings in Python, one can put variables into a string in JavaScript by using <b>template literals</b> with backticks:</p>
+<pre><code class="language-javascript">const firstName = "Alice";
+console.log(`Hello, ${firstName}!`); // backticks `, not quotes '
+</code></pre>
+
+<p>Or simply separate values with a comma ",". </p>
+<pre><code class="language-javascript">const age = 20;
+console.log("Her age is:", age); 
+</code></pre>
+
+<p>You can also ask the user for input with <code>prompt()</code>:</p>
+<pre><code class="language-javascript">const userName = prompt("What's your name?");
+console.log(`Nice to meet you, ${userName}!`);
+</code></pre>
+
+</section>
+
+
+<section id="variables">
+
+    <h3>Variables</h3>
+        <p>Another important aspect of JavaScript is variables. We can declare variables using the <code>var</code>, <code>let</code>, or <code>const</code> keywords. For example:</p>
+<pre><code class="language-javascript">// Declare a variable called name, its value can be changed later
+let name = "Alice";
+// Declare a constant called age, its value can't be changed later
+const age = 30;
+// Note: var is the old way of declaring variables and is generally not recommended
+var x = 10;
+</code></pre>
+        <p>In this code, we declare a variable called <code>name</code> and assign it the value "Alice". We also declare a constant variable called <code>age</code> and assign it the value 30. The difference between <code>let</code> and <code>const</code> is that <code>let</code> allows you to reassign the variable later, while <code>const</code> does not allow reassignment.</p>   
+<p>
+        <code>var</code> is the old way of declaring variables and is generally not recommended due to its function-wide scope, which can lead to bugs.
+        It's better to use <code>let</code> and <code>const</code> for block-scoped variables. 
+        </p>
+
+        <p>A var variable will be available throughout the function body in which it is defined, no matter how deeply nested its definition. A let variable will only be available within the same block where it is defined. </p>
+        <pre><code class="language-javascript">function varScoping() {
+  var x = 1;
+
+  if (true) {
+    var x = 2;
+    console.log(x); // will print 2
+  }
+
+  console.log(x); // will print 2
+}
+
+function letScoping() {
+  let x = 1;
+
+  if (true) {
+    let x = 2;
+    console.log(x); // will print 2
+  }// x = 2 no longer exists after this point
+
+  console.log(x); // will print 1
+}
+        </code></pre>
+        <p>
+        For your code, use <code>let</code> for variables that can change and <code>const</code> for variables that won't change.
+</p>
+</section>
+
+<section id="data_types">
+    <h3>Data Types</h3>
+    <p>JavaScript is a dynamic language with dynamic types. Variables in JavaScript are not directly associated with any particular value type, and any variable can be assigned (and re-assigned) values of all types:</p>
+<pre><code class="language-javascript">let foo = 42; // foo is now a number
+foo = "bar"; // foo is now a string
+foo = true; // foo is now a boolean
+</code></pre>
+
+<p>To check what data types you are dealing with, use <code>typeof</code>:</p>
+<pre><code class="language-javascript">console.log(typeof 42);        // "number"
+console.log(typeof "hello");   // "string"
+console.log(typeof true);      // "boolean"
+console.log(typeof [1, 2, 3]); // "object" (arrays are a special kind of object)
+</code></pre>
+
+<p><b>Dictionaries</b> also exist in JavaScript, but they have the data type "object" and one doesn't need to wrap the keys in quotation marks.</p>
+<pre><code class="language-javascript">const student = { name: "Alice", age: 20, enrolled: true };
+console.log(student["name"]); // "Alice" — works like a Python dictionary
+console.log(student.age);     // 20 — dot notation, the more common way
+console.log(typeof student);  // "object"
+</code></pre>
+<p>Two more values often appear when something is "empty": <code>null</code> and <code>undefined</code>. Both mean "no value" — similar to <code>None</code> in Python — but they appear in different situations:</p>
+<ul>
+    <li><code>undefined</code>: a variable has been declared but not assigned a value yet. JavaScript gives it <code>undefined</code> by default, so you usually didn't write it yourself.</li>
+    <li><code>null</code>: an intentional "nothing". You assign it yourself to say "this value is empty on purpose".</li>
+</ul>
+<pre><code class="language-javascript">let x;            // declared but not assigned
+console.log(x);   // undefined
+
+let y = null;     // we say on purpose: there is no value
+console.log(y);   // null
+
+console.log(typeof undefined); // "undefined"
+console.log(typeof null);      // "object" — a famous JavaScript bug, kept for compatibility
+</code></pre>
+
+<p>When comparing two values, JavaScript has two equality operators. <code>==</code> (loose equality) first converts both values to the same type before comparing them, while <code>===</code> (strict equality) compares them as they are, without any conversion. The loose <code>==</code> can lead to surprising results, so it's best to always use <code>===</code> — that's also the behavior you are used to from Python's <code>==</code>.</p>
+<pre><code class="language-javascript">console.log(1 == "1");  // true  — the string "1" is converted to the number 1
+console.log(1 === "1"); // false — different types, no conversion
+
+console.log(0 == false);  // true  — 0 is converted to false
+console.log(0 === false); // false
+
+console.log(null == undefined);  // true  — they are "loosely" the same
+console.log(null === undefined); // false
+</code></pre>
+</section>
+
+<section id="selectors">
+    <h3>DOM & Selectors</h3>
+    <p>
+        The <b>Document Object Model (DOM)</b> represents the structure of an HTML document as a tree of objects. It allows JavaScript to interact with and modify the content and elements of a webpage dynamically.
+            <img style="width:600px;" src="../images/DOM-Tree.webp" alt="">
+</p>
+
+<p>
+   When an HTML document is loaded into a web browser, it becomes a document object.
+
+The document object is the root node of the HTML document. It contains all the elements of the webpage as child nodes. Each element in the HTML document is represented as an object in the DOM, and these objects can be accessed and manipulated using JavaScript.
+</p>
+<pre><code class="language-javascript">const title = document.title; // Get the title of the document
+const url = document.URL; // Get the URL of the document
+const body = document.body; // Get the body element of the document
+</code></pre>
+<p>
+In JavaScript, we can use selectors to access and manipulate elements on a webpage.    
+</p>
+    <pre><code class="language-javascript">// Selects the element with id
+const element = document.getElementById("myElement"); 
+// Selects all elements with the class "myClass"
+const elements = document.getElementsByClassName("myClass"); 
+// Selects all p elements
+const all_p = document.getElementsByTagName("p");
+</code></pre>
+    <p>   The easiest and most flexible way to select elements is by using the <code>document.querySelector()</code> method, which allows you to select elements using all possible CSS selectors. For example:</p>
+    <pre><code class="language-javascript">// Selects the first element that matches the CSS selector
+const element = document.querySelector(".myClass p"); 
+// Selects all elements with the class "myClass"
+const elements = document.querySelectorAll(".myClass"); </code></pre>
+    <p>However, they are not as fast as other selector methods like <code>getElementById()</code> and <code>getElementsByClassName()</code>,
+        so if what you want to select can be done with the more specific selectors, it's better to use those instead.</p>
+
+</section>
+
+    <section id="dom">
+        <h3>DOM Manipulation</h3>
+        <p>JavaScript can manipulate the DOM to change the content and style of a webpage. 
+
+    </p>
+        <h4>Change Content</h4>
+        <p>For example, we can create a button that changes its text when clicked:</p>
+        <pre><code class="language-javascript">const button = document.getElementById("myButton");
+button.addEventListener("click", function() {
+
+    button.textContent = "Hooray!"; // We can change the text content
+    // We can also change the HTML content with HTML tags
+    // button.innerHTML = "&lt;strong&gt;Clicked!&lt;/strong&gt;";
+});</code></pre>
+    <div class="rendered">
+        <button id="myButton" class="interact-btn">Click me</button>
+    </div>
+    <script>
+        const button = document.getElementById("myButton");
+        button.addEventListener("click", function() {
+            button.textContent = "Hooray!";
+        });
+    </script>
+<h4>Change Style</h4>
+    <p>One can also use JavaScript to change the CSS of an element dynamically.</p>
+    <p>The most direct way is to assign one style at a time on the element's <code>style</code> property. CSS property names with a dash (<code>background-color</code>) become camelCase in JavaScript (<code>backgroundColor</code>):</p>
+    <pre><code class="language-javascript">const box = document.getElementById("styleBox");
+box.style.backgroundColor = "tomato";
+box.style.borderRadius = "20px";
+box.style.fontWeight = "bold";
+</code></pre>
+
+    <p><code>style.setProperty()</code> does the same, but takes the CSS property name as a string — handy for names with a dash, and the only way to change CSS variables:</p>
+    <pre><code class="language-javascript">box.style.setProperty("background-color", "steelblue");
+box.style.setProperty("border-radius", "5px");
+box.style.setProperty("font-weight", "normal");
+// CSS variables are changed on the element where they are defined:
+document.documentElement.style.setProperty("--accent", "#3a86ff");
+</code></pre>
+
+    <div class="rendered">
+        <button id="styleDirect" class="interact-btn">Style directly</button>
+        <button id="styleSetProperty" class="interact-btn">Style with setProperty</button>
+        <div id="styleBox">Change my style!</div>
+    </div>
+    <p>Both ways end up in the element's inline <code>style</code> attribute — right-click the box and "Inspect" it after clicking a button to see.</p>
+    <script>
+    document.getElementById("styleDirect").addEventListener("click", function() {
+        const box = document.getElementById("styleBox");
+        box.style.backgroundColor = "tomato";
+        box.style.borderRadius = "20px";
+        box.style.fontWeight = "bold";
+    });
+    document.getElementById("styleSetProperty").addEventListener("click", function() {
+        const box = document.getElementById("styleBox");
+        box.style.setProperty("background-color", "steelblue");
+        box.style.setProperty("border-radius", "5px");
+        box.style.setProperty("font-weight", "normal");
+        // the accent color is a CSS variable defined on :root (= documentElement)
+        document.documentElement.style.setProperty("--accent", "#3a86ff");
+    });
+    </script>
+<h4>Toggle Class</h4>
+    <p>
+        Another useful case is to toggle between two states when a button is clicked.
+        In such cases one can create a new class for this new state and toggle it with JavaScript.
+        Here we are just showcasing hiding/showing an image. But one can pack as much CSS as you want under this other class to change the style of one or multiple elements.
+    </p>
+    <pre><code class="language-javascript">
+const img = document.getElementById("img");
+const toggleButton = document.getElementById("toggleButton");
+toggleButton.addEventListener("click", function() {
+    img.classList.toggle("hide")
+});
+    </code></pre>
+<div class="rendered">
+    <button id="toggleButton">Toggle Button</button><br>
+    <img id="img" class="hide" width="200px" src="../images/devices.jpg" alt="">
+</div>
+<script>
+const img = document.getElementById("img");
+const toggleButton = document.getElementById("toggleButton");
+toggleButton.addEventListener("click", function() {
+    img.classList.toggle("hide")
+});
+</script>
+
+<p>We can also create completely new elements and add them to the page with JavaScript:</p>
+<pre><code class="language-javascript">const chipContainer = document.getElementById("chipContainer");
+const chip = document.createElement("span");
+chip.textContent = "JS";
+chip.className = "chip";
+chipContainer.appendChild(chip); // add it to the page
+</code></pre>
+<p>Here is a button that adds a new "chip" every time you click it:</p>
+<div class="rendered">
+    <button id="addChip" class="interact-btn">Add a chip</button>
+    <div id="chipContainer"></div>
+</div>
+<script>
+const addChip = document.getElementById("addChip");
+const chipContainer = document.getElementById("chipContainer");
+addChip.addEventListener("click", function() {
+    const chip = document.createElement("span");
+    chip.textContent = "JS";
+    chip.className = "chip";
+    chipContainer.appendChild(chip);
+});
+</script>
+        <div class="exercise">
+            <h4>Exercise 1: Select & Manipulate</h4>
+        <p><b>Try it on your own website:</b> open your project page then open the console, and...</p>
+        <ol>
+            <li>Look at the whole page: <code>console.log(document.body)</code> — that's the DOM tree!</li>
+            <li>Select your heading and change its text: <code>document.querySelector("h1").textContent = "Hello!"</code></li>
+            <li>Select an image and make it nearly invisible: <code>document.querySelector("img").style.opacity = 0.1</code></li>
+            <li>Select something with <code>document.getElementById()</code> and try to add new content either by changing its <code>innerHTML</code> directly or by using <code>appendChild()</code>.</li>
+        </ol>
+        <p>Nothing is saved — refresh the page and everything is back to normal.</p>
+    </div>
+    </section>
+
+    <section id="events">
+        <h3>Events</h3>
+        <p><b>Events</b> are fired when some "interesting changes" happen to a web page.  Some common events are: <code>click, dblclick, mousemove, mouseover, mouseout, keydown, keyup, scroll, resize</code>, etc. For a full list of events supported by a particular browser, you can check <a target="_blank" href="https://weizmangal.com/map-events-website/">here</a>.</p>
+        <p><b>Event Listeners</b> are a fundamental part of JavaScript interactivity. They allow you
+to respond to various user actions such as clicks, mouse movements, keyboard input, and more. 
+By attaching event listeners to elements on your webpage, you can create dynamic and interactive experiences for users.
+
+</p>
+<pre><code class="language-javascript">document.addEventListener("keydown", function(event) {
+    console.log("Key pressed: " + event.key);
+});</code></pre>
+<script>
+document.addEventListener("keydown", function(event) {
+    console.log("Key pressed: " + event.key);
+});
+</script>
+<p>In this example, we add an event listener to the entire document that listens for the "keydown" event. Whenever a key is pressed, the function will log the key that was pressed to the console. 
+            </p>
+        
+<p>
+Event listeners can also be added to any element on the webpage:
+</p>
+<pre><code class="language-html">&lt;button id=&quot;myButton2&quot; onclick=&quot;console.log(this.id);&quot;&gt;Click me&lt;/button&gt;
+</code></pre>
+<div class="rendered">
+    <button id="myButton2" onclick="console.log(this.id);">Click me</button>
+</div>
+
+<p>
+You can also attach listeners directly in the HTML with the <code>onclick</code> attribute.
+In general, it's better to use <code>addEventListener</code>: you can attach several listeners to one element, and your JavaScript stays separate from your HTML.
+</p>
+
+<p>The same button as above, but with no JavaScript in the HTML — the listener is attached from a script instead:</p>
+<pre><code class="language-javascript">document.getElementById("myButton3").addEventListener("click", function() {
+    console.log(this.id); // inside a listener, `this` is the clicked element
+});</code></pre>
+<div class="rendered">
+    <button id="myButton3" class="interact-btn">Click me</button>
+</div>
+<script>
+document.getElementById("myButton3").addEventListener("click", function() {
+    console.log(this.id);
+});
+</script>
+
+<p>You can remove a listener again with <code>removeEventListener</code>. It needs the <b>same function</b> that was added — so the function needs a name, an anonymous function can never be removed:</p>
+<pre><code class="language-javascript">function logClicks() {
+    console.log("clicked!");
+}
+
+const btn = document.getElementById("removeBtn");
+btn.addEventListener("click", logClicks);
+
+document.getElementById("stopBtn").addEventListener("click", function() {
+    btn.removeEventListener("click", logClicks);
+});</code></pre>
+<div class="rendered">
+    <button id="removeBtn" class="interact-btn">Click me (watch the console)</button>
+    <button id="stopBtn" class="interact-btn">Stop listening</button>
+</div>
+<script>
+function logClicks() {
+    console.log("clicked!");
+}
+
+const btn = document.getElementById("removeBtn");
+btn.addEventListener("click", logClicks);
+
+document.getElementById("stopBtn").addEventListener("click", function() {
+    btn.removeEventListener("click", logClicks);
+});
+</script>
+    </section>
+
+    <section id="patterns">
+        <h3>Common Patterns</h3>
+        <p>You now know enough to build small interactions. Here are a few common patterns that are frequently used in websites, and you can consider using them for your own website.</p>
+
+        <h4>1. Click Counter</h4>
+        <pre><code class="language-javascript">let count = 0;
+const countDisplay = document.getElementById("countDisplay");
+document.getElementById("countBtn").addEventListener("click", function() {
+    count = count + 1;
+    countDisplay.textContent = count;
+});</code></pre>
+        <div class="rendered">
+            <button id="countBtn" class="interact-btn">Click me</button>
+            <p>You clicked <span id="countDisplay">0</span> times.</p>
+        </div>
+        <script>
+let count = 0;
+const countDisplay = document.getElementById("countDisplay");
+document.getElementById("countBtn").addEventListener("click", function() {
+    count = count + 1;
+    countDisplay.textContent = count;
+});
+</script>
+
+        <h4>2. Random Color</h4>
+        <p><code>Math.random()</code> gives a random number between 0 and 1 — multiply and round it to get anything you want:</p>
+        <pre><code class="language-javascript">document.getElementById("randomBtn").addEventListener("click", function() {
+    const hue = Math.floor(Math.random() * 360); // a number between 0 and 359
+    document.getElementById("colorBox").style.backgroundColor = `hsl(${hue}, 70%, 60%)`;
+});</code></pre>
+        <div class="rendered">
+            <button id="randomBtn" class="interact-btn">Random color</button>
+            <div id="colorBox">?</div>
+        </div>
+        <script>
+document.getElementById("randomBtn").addEventListener("click", function() {
+    const hue = Math.floor(Math.random() * 360);
+    document.getElementById("colorBox").style.backgroundColor = `hsl(${hue}, 70%, 60%)`;
+});
+</script>
+
+        <h4>3. Toggle a Class/Show-Hide</h4>
+        <p>Toggling a class is commonly used to either change between two looks of the same element, or to hide/reveal something.</p>
+        <pre><code class="language-javascript">document.getElementById("readMore").addEventListener("click", function() {
+    document.getElementById("moreText").classList.toggle("hide");
+    document.getElementById("readMore").classList.toggle("interact-btn-inverse");
+});</code></pre>
+        <div class="rendered">
+            <span id="readMore" class="interact-btn">Read More</span>
+            <p id="moreText" class="hide">This text appears and disappears when you click the button. You can pack entire sections into it — like an FAQ.</p>
+        </div>
+        <script>
+document.getElementById("readMore").addEventListener("click", function() {
+    document.getElementById("moreText").classList.toggle("hide");
+    document.getElementById("readMore").classList.toggle("interact-btn-inverse");
+});
+</script>
+
+        <h4>4. Back-to-Top Button</h4>
+
+        <p>There is a real one at the bottom left of this page — scroll down and it will appear!</p>
+        <button id="toTop" class="to-top hide">↑ Top</button>
+
+        <p>We can combine a <code>scroll</code> event with an <code>if</code> statement, so the button only appears after the user has scrolled down. Here we reuse the <code>hide</code> class from pattern 3 to hide/show it:</p>
+        <pre><code class="language-javascript">// show the button only after the user has scrolled down
+document.addEventListener("scroll", function() {
+    if (window.scrollY > 200) {  // scrolled down more than 200px
+        document.getElementById("toTop").classList.remove("hide");
+    } else {
+        document.getElementById("toTop").classList.add("hide");
+    }
+});
+
+document.getElementById("toTop").addEventListener("click", function() {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+});</code></pre>
+        
+        <script>
+document.addEventListener("scroll", function() {
+    if (window.scrollY > 200) {  // scrolled down more than 200px
+        document.getElementById("toTop").classList.remove("hide");
+    } else {
+        document.getElementById("toTop").classList.add("hide");
+    }
+});
+
+document.getElementById("toTop").addEventListener("click", function() {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+});
+</script>
+
+         <div id="exercises" class="exercise">
+        <h4>Exercise 2: Interactive Button (CodePen)</h4>
+        <p>Work on this <a href="https://codepen.io/cqx931/pen/ogYaBXJ">CodePen</a> with a button. Add JavaScript so that:</p>
+        <ol>
+            <li>Click the button and it changes its text</li>
+            <li>Create a placeholder <code>p</code> element (with lorem content) below the button. Use the button to toggle the paragraph (show/hide) on each click.</li>
+            <li>The button gets a random background color on each click.</li>
+        </ol>
+    </div>
+    </section>
+
+    <section id="cursor">
+        <h3>Example: Custom Cursor</h3>
+        <p>One small detail you can add to your website is to have a custom cursor: it can be created with a <code>mousemove</code> event listener that tells us where the mouse is. <code>event.clientX/clientY</code> are viewport coordinates, which is why we position the dot with <code>position: fixed</code>. Move your mouse around this page — the orange dot follows it and grows while you hold the mouse button down.</p>
+        <pre><code class="language-javascript">const dot = document.getElementById("cursor-dot");
+document.addEventListener("mousemove", function(event) {
+    dot.style.transform = `translate(${event.clientX}px, ${event.clientY}px) translate(-50%, -50%)`;
+});
+// grow while the mouse button is held down
+document.addEventListener("mousedown", function() { dot.classList.add("pressed"); });
+document.addEventListener("mouseup", function() { dot.classList.remove("pressed"); });
+</code></pre>
+        <div id="cursor-dot"></div>
+        <script>
+const cursorDot = document.getElementById("cursor-dot");
+document.addEventListener("mousemove", function(event) {
+    cursorDot.style.transform = `translate(${event.clientX}px, ${event.clientY}px) translate(-50%, -50%)`;
+});
+document.addEventListener("mousedown", function() { cursorDot.classList.add("pressed"); });
+document.addEventListener("mouseup", function() { cursorDot.classList.remove("pressed"); });
+</script>
+        <p>Tips for your own site: add <code>cursor: none</code> to <code>body</code> to hide the original cursor, and use <code>mouseover</code>/<code>mouseout</code> on links or buttons to change the dot while hovering them. Keep it small and subtle — a cursor that is too big or too slow gets annoying quickly!</p>
+    </section>
+
+    <section class="exercise">
+        <h3>Exercise 3: Come Up with Something Special</h3>
+        <p>Now, try to go wild and brainstorm what special interaction you might want to add to your own website. Don't be constrained by technical details. You can start researching how to implement the effect you envisioned after coming up with the idea.</p>
+    </section>
+
+    </main>
+    </div>
+</body>
+</html>
